@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+text-align:center;
+color:white;
+cursor:none;
+}
+
+/* Sparkle Cursor */
+.sparkle{
+position:fixed;
+width:6px;
+height:6px;
+background:#ffd6e8;
+border-radius:50%;
+pointer-events:none;
+animation:sparkleFade 0.8s linear forwards;
+}
+@keyframes sparkleFade{
+to{opacity:0;transform:scale(2);}
+}
+
+/* Pages */
+.page{
+position:absolute;
+width:100%;
+height:100vh;
+padding:40px;
+box-sizing:border-box;
+opacity:0;
+transform:scale(1.05);
+transition:opacity 0.8s ease, transform 0.8s ease;
+pointer-events:none;
+}
+.page.active{
+opacity:1;
+transform:scale(1);
+pointer-events:auto;
+}
+
+/* Backgrounds */
+#page1{
+background:linear-gradient(135deg,#ff9a9e,#ff6a88,#ff99ac);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+#page2{
+background:linear-gradient(135deg,#ffb6c1,#dda0dd);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+#page3{
+background:linear-gradient(135deg,#ffafbd,#ffc3a0,#dda0dd);
+}
+#page4{
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+padding:50px;
+overflow:auto;
+}
+
+/* Buttons */
+button{
+padding:12px 28px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:20px;
+transition:0.3s;
+box-shadow:0 0 15px #ff6a88;
+}
+button:hover{
+transform:scale(1.1);
+}
+
+/* Gradient Heading */
+.theme-text{
+font-size:42px;
+font-weight:bold;
+background:linear-gradient(90deg,#ff4d88,#ff85a2,#d65db1,#845ec2);
+background-size:300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:gradientMove 5s ease infinite;
+}
+@keyframes gradientMove{
+0%{background-position:0%}
+50%{background-position:100%}
+100%{background-position:0%}
+}
+
+/* Cake */
+.cake-wrapper{
+position:relative;
+margin:100px auto 0;
+width:260px;
+height:240px;
+}
+
+/* Plate */
+.plate{
+position:absolute;
+bottom:0;
+width:280px;
+height:30px;
+background:radial-gradient(circle,#eee,#ccc);
+border-radius:50%;
+left:-10px;
+}
+
+/* Cake body */
+.cake{
+position:absolute;
+bottom:30px;
+width:260px;
+height:170px;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* Layers */
+.layer1{
+position:absolute;
+bottom:0;
+width:100%;
+height:60px;
+background:linear-gradient(#4e342e,#3e2723);
+}
+.layer2{
+position:absolute;
+bottom:60px;
+width:100%;
+height:40px;
+background:linear-gradient(#ffffff,#f3f3f3);
+}
+.layer3{
+position:absolute;
+bottom:100px;
+width:100%;
+height:70px;
+background:linear-gradient(#5d4037,#3e2723);
+}
+
+/* Chocolate top */
+.choco-top{
+position:absolute;
+top:-25px;
+width:100%;
+height:50px;
+background:linear-gradient(to right,#6d4c41,#4e342e);
+border-radius:25px;
+}
+
+/* Candle */
+.candle{
+position:absolute;
+top:0;
+left:50%;
+transform:translateX(-50%);
+width:14px;
+height:65px;
+background:linear-gradient(#ffffff,#ffd6e8);
+border-radius:6px;
+z-index:5;
+}
+
+.flame{
+position:absolute;
+top:-28px;
+left:50%;
+transform:translateX(-50%);
+width:24px;
+height:24px;
+background:radial-gradient(circle,#fff176 30%,#ff9800 70%);
+border-radius:50%;
+opacity:0;
+box-shadow:0 0 40px #ff9800, 0 0 70px #ff5722;
+animation:flicker 0.3s infinite alternate;
+z-index:6;
+}
+@keyframes flicker{
+from{transform:translateX(-50%) scale(1);}
+to{transform:translateX(-50%) scale(1.25);}
+}
+
+/* Balloons */
+.big-balloon{
+position:absolute;
+width:90px;
+height:110px;
+border-radius:50% 50% 45% 45%;
+animation:float 6s ease-in-out infinite;
+opacity:0.9;
+}
+.big-balloon:after{
+content:"";
+position:absolute;
+bottom:-20px;
+left:44px;
+width:2px;
+height:40px;
+background:white;
+}
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-40px);}
+100%{transform:translateY(0);}
+}
+
+/* Hearts */
+.heart{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation:fall 6s linear forwards;
+}
+@keyframes fall{
+to{transform:translateY(100vh);opacity:0;}
+}
+
+/* Firework particles */
+.firework{
+position:fixed;
+width:6px;
+height:6px;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+to{transform:translate(var(--x),var(--y));opacity:0;}
+}
+
+/* Wishes */
+.wish-line{
+font-size:20px;
+margin-bottom:10px;
+font-weight:500;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+<h1 id="countdown">5</h1>
+<button id="specialBtn" style="display:none;" onclick="showPage(2)">
+Click for a special moment for your life
+</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+<h1 class="theme-text">A Special Person Was Born Today 15 Years Ago ✨</h1>
+<button onclick="showPage(3); startEffects();">Click for a Surprise</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+
+<div class="big-balloon" style="left:5%;background:#ff85a2;"></div>
+<div class="big-balloon" style="left:80%;background:#d65db1;"></div>
+
+<div class="cake-wrapper">
+<div class="plate"></div>
+<div class="cake">
+<div class="layer1"></div>
+<div class="layer2"></div>
+<div class="layer3"></div>
+<div class="choco-top"></div>
+</div>
+
+<!-- Candle placed separately so it's visible -->
+<div class="candle">
+<div class="flame" id="flame"></div>
+</div>
+
+</div>
+
+<button onclick="celebrate()">Click Here</button>
+<div id="birthdayText"></div>
+<button id="nextBtn" style="display:none;" onclick="showPage(4); startTyping();">Next</button>
+
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+<div id="typingText"></div>
+</div>
+
+<script>
+
+/* Countdown */
+let count=5;
+let timer=setInterval(()=>{
+count--;
+document.getElementById("countdown").textContent=count;
+if(count===0){
+clearInterval(timer);
+document.getElementById("countdown").style.display="none";
+document.getElementById("specialBtn").style.display="inline-block";
+}
+},1000);
+
+function showPage(num){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+setTimeout(()=>{document.getElementById("page"+num).classList.add("active");},50);
+}
+
+/* Continuous hearts */
+function startEffects(){
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💗";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},600);
+}
+
+/* Celebration click */
+function celebrate(){
+document.getElementById("birthdayText").innerHTML=
+"<div class='theme-text'>Happy Birthday Binduuu 💖</div>";
+
+document.getElementById("flame").style.opacity="1";
+
+/* Party Crackers */
+for(let i=0;i<70;i++){
+let fw=document.createElement("div");
+fw.className="firework";
+fw.style.left="50%";
+fw.style.top="45%";
+fw.style.background=["#ff4d88","#ff85a2","#d65db1","#845ec2","#fff176"][Math.floor(Math.random()*5)];
+fw.style.setProperty('--x',(Math.random()*500-250)+"px");
+fw.style.setProperty('--y',(Math.random()*500-250)+"px");
+document.body.appendChild(fw);
+setTimeout(()=>fw.remove(),1000);
+}
+
+document.getElementById("nextBtn").style.display="inline-block";
+}
+
+/* Colored wishes */
+const colors=["#ff4d88","#ff85a2","#d65db1","#845ec2","#ffffff"];
+
+const message=[
+"May your smile shine brighter every day.",
+"May happiness follow you everywhere.",
+"May your dreams grow bigger and stronger.",
+"May success walk beside you always.",
+"May your heart stay pure and kind.",
+"May laughter fill your world.",
+"May courage guide your journey.",
+"May your efforts turn into achievements.",
+"May positivity stay in your life.",
+"May love surround you endlessly.",
+"May confidence grow within you.",
+"May your future sparkle beautifully.",
+"May blessings rain upon you.",
+"May your goals turn into reality.",
+"May strength never leave your side.",
+"May you inspire everyone around you.",
+"May peace stay in your soul.",
+"May adventure fill your days.",
+"May your talent shine brightly.",
+"May joy be your best friend.",
+"May success chase you always.",
+"May hope never fade away.",
+"May happiness stay forever.",
+"May every moment be magical.",
+"May every wish come true.",
+"And may this year be unforgettable."
+];
+
+function startTyping(){
+let i=0;
+function typeLine(){
+if(i<message.length){
+let line=document.createElement("div");
+line.className="wish-line";
+line.style.color=colors[i%colors.length];
+line.innerText=message[i];
+document.getElementById("typingText").appendChild(line);
+i++;
+setTimeout(typeLine,200);
+}
+}
+typeLine();
+}
+
+/* Sparkle Cursor */
+document.addEventListener("mousemove",function(e){
+let sparkle=document.createElement("div");
+sparkle.className="sparkle";
+sparkle.style.left=e.clientX+"px";
+sparkle.style.top=e.clientY+"px";
+document.body.appendChild(sparkle);
+setTimeout(()=>sparkle.remove(),800);
+});
+</script>
+
+</body>
+</html>
